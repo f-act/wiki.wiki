@@ -140,3 +140,64 @@ A 라인에서 taks queue에 즉시 추가되기 시작하고, 하지만 B 라�
     First
     Second
 ```
+
+
+#### 24.2.4 Blocking the event loop 
+As we have seen, each tab (in some browers, the complete browser) is managed by a single process – both the user interface and all other computations. That means that you can freeze the user interface by performing a long-running computation in that process. The following code demonstrates that.
+
+우리가 보았던 것처럼, 각각의 Tab(몇몇 브라우져들, 완전한 브라우져)은 싱글 프로세스에 의해서 관리된다. -( 각각의 유저 인터페이스와 모든 또다른 연산들). 만약 당신이 싱글 프로세스에서 장시간 연산을 동작하여 유저 인터페이스를 멈추게 할수있다. 다음 코드는 이것을 나타낸다.
+
+```js
+<a id="block" href="">Block for 5 seconds</a>
+<p>
+<button>This is a button</button>
+<div id="statusMessage"></div>
+<script>
+    document.getElementById('block')
+    .addEventListener('click', onClick);
+
+    function onClick(event) {
+        event.preventDefault();
+
+        setStatusMessage('Blocking...');
+
+        // Call setTimeout(), so that browser has time to display
+        // status message
+        setTimeout(function () {
+            sleep(5000);
+            setStatusMessage('Done');
+        }, 0);
+    }
+    function setStatusMessage(msg) {
+        document.getElementById('statusMessage').textContent = msg;
+    }
+    function sleep(milliseconds) {
+        var start = Date.now();
+        while ((Date.now() - start) < milliseconds);
+    }
+</script>
+```
+
+You can try out the code [online](http://rauschma.github.io/async-examples/blocking.html).
+
+Whenever the link at the beginning is clicked, the function onClick() is triggered. It uses the – synchronous – sleep() function to block the event loop for five seconds. During those seconds, the user interface doesn’t work. For example, you can’t click the “Simple button”.
+
+시작하려고 링크를 클릭하려고 할떄마다. 이 함수를 onClick()를 발생한다. 5초간 이벤트 루프를 막기위해서 동기적인 sleep() 를 사용했다. 5초 동안에, 유저 인터페이스는 작동하지 않는다. 예를들면, Simple button을 클릭할수 없다.
+
+#### 24.2.5 Avoiding blocking 
+You avoid blocking the event loop in two ways:
+2가지 방법으로 이벤트 루프를 블록을 피하라:
+
+First, you don’t perform long-running computations in the main process, you move them to a different process. This can be 
+achieved via the Worker API.
+첫쟤, 당신은 장기간 돌아가는 연산을 메인 프로세스에서 하지말고, 이것을 다른 프로세스에서 돌아가게 이동하라. 이것을 Worker API 통해서 달성할수 있다.
+
+Second, you don’t (synchronously) wait for the results of a long-running computation (your own algorithm in a Worker process, a network request, etc.), you carry on with the event loop and let the computation notify you when it is finished. In fact, you usually don’t even have a choice in browsers and have to do things this way. For example, there is no built-in way to sleep synchronously (like the previously implemented sleep()). Instead, setTimeout() lets you sleep asynchronously.
+
+2번째는 동기적으로 장시간의 연산시 결과를 기다리지 마라(워커 프로세스 안에서의 당신의 알고리즘, 네트워크 응답 등), 이벤트 루프와 함계 옳겨야 하고 , 연산이 끝난 후에 연산을 통지하도록 한다.
+사실상, 우리는 보통 브라우져들 안에서 선택하지 선택하지 않는다. 
+예를 들면 동기적으로 멈추도록 하는 것을 내장하지 않는 대신에  setTimeout()을 비동기적으로 sleep 하도록 한다.
+
+The next section explains techniques for waiting asynchronously for results.
+
+다음 섹션에서 비동기적으로 결과를 기다리는 방법에 대한 기술을 설명한다.
