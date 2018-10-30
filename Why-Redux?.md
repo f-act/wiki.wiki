@@ -29,6 +29,8 @@
 
 > 참고 링크
 
+- [MOBX](https://github.com/mobxjs/mobx)
+ 
 - [NGRX](https://github.com/ngrx)
 
 - [NGXS](https://ngxs.gitbook.io/ngxs)
