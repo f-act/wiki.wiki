@@ -26,6 +26,9 @@
 - 이에 대한 해결점으로 ngrx, ngxs 같은 라이브러리를 통해서 문제를 풀어보려고 하는 시도를 하고 있다.
 
 
+
+참고 링크
 [NGRX](https://github.com/ngrx)
+
 [NGXS](https://ngxs.gitbook.io/ngxs)
 
