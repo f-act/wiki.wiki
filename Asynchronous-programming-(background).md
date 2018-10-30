@@ -8,7 +8,8 @@ This chapter explains foundations of asynchronous programming in JavaScript. It 
 ### 24.1 The JavaScript call stack 
 When a function f calls a function g, g needs to know where to return to (inside f) after it is done. This information is usually managed with a stack, the call stack. Let’s look at an example.
 
-`
+``
+
 function h(z) {
     // Print stack trace
     console.log(new Error().stack); // (A)
@@ -21,7 +22,8 @@ function f(x) {
 }
 f(3); // (D)
 return; // (E)
-`
+
+``
 Initially, when the program above is started, the call stack is empty. After the function call f(3) in line D, the stack has one entry:
 
 Location in global scope
