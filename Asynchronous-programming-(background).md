@@ -87,3 +87,56 @@ Items 2–4는  브라우져에 내장된 엔진을 통해서 자바스크립트
 The event loop is surrounded by other processes running in parallel to it (timers, input handling, etc.). These processes communicate with it by adding tasks to its queue.
 
 이벤트 루프는 타이머들, 입력 핸들링 등과 같은 것을 병렬적으로 돌아가는 또 다른 프로세스에 둘러쌓여있다.
+
+#### 24.2.1 Timers 
+Browsers have timers. setTimeout() creates a timer, waits until it fires and then adds a task to the queue. It has the signature:
+
+브라우져들은 timers 를 가진다. setTimeout()는 timer를 생성하고, 이것을 작동시킬 동안 대기하고,  queue에 task로 추가한다. setTimeout의 다음 시그니처를 가진다. 
+
+    setTimeout(callback, ms)
+
+After ms milliseconds, callback is added to the task queue. It is important to note that ms only specifies when the callback is added, not when it actually executed. That may happen much later, especially if the event loop is blocked (as demonstrated later in this chapter).
+
+ms 밀리세컨드후, callback을 task queue에 추가한다. callback 함수를 추가될 때를 ms는 오로지 지정만 해주고 실제 실행 시점에 대한 것이 아님을 인지하는 것이 중요하다. 만약 이벤트 루프가 블럭될때 특히 후에 callback 발생할수도 있다.(이 챕터에 후에 설명한 것처럼)
+
+setTimeout() with ms set to zero is a commonly used work-around to add something to the task queue right away. However, some browsers do not allow ms to be below a minimum (4 ms in Firefox); they set it to that minimum if it is.
+
+setTimeout()의 ms 값을 0으로 하는 방식으로 곧바로 task queue에 추가되게 하는 방을 차선색으로 사용된다.
+그러나, 몇몇 브라우져들은 최저한도 아래에서 ms를 지정하는 것을 허용하지 않는다.(Firefox는 4ms); 만약에 이것을 0로 해도 최소ms 값으로 세팅해버린다.
+
+
+
+#### 24.2.2 Displaying DOM changes (DOM의 변화에 대한 화면표시하는 것)
+
+For most DOM changes (especially those involving a re-layout), the display isn’t updated right away. “Layout happens off a refresh tick every 16ms” (@bz_moz) and must be given a chance to run via the event loop.
+
+대부분의 DOM의 변화(특히 re-layout을 일으키는 것들) 때문에, 곧바로 display를 업데이트 하지 않는다. “Layout은 16ms마다 refresh tick이 발생합니다" 그리고 이벤트 루프를 통해서 변화가 일어나도록 해야합니다.
+
+There are ways to coordinate frequent DOM updates with the browser, to avoid clashing with its layout rhythm. Consult the documentation on requestAnimationFrame() for details.
+
+브라우저의 레이아웃의 리듬을 깨는것을 피하기 위해서, 브라우져에서의 빈번한 DOM 업데이트를 조정하는 방법입니다. requestAnimationFrame()에 대한 문서를 참고해라
+
+
+
+#### 24.2.3 Run-to-completion semantics 
+JavaScript has so-called run-to-completion semantics: The current task is always finished before the next task is executed. That means that each task has complete control over all current state and doesn’t have to worry about concurrent modification.
+
+자바스크립트는 소위 run-to-completion semantics 불리우는 것을 가진다: 현재 Task는 항상 다음 task가 실행되기 전에 종료된다.
+각각의 Task는 모든 현재 상태에 완전한 제어를 가지는 것을 의미하기 때문에  병행 변경에 대해서 걱정하지 않아도 된다.(동기적으로 동작함을 의미함)
+
+Let’s look at an example:
+자 여기 예를 보자
+```js
+setTimeout(function () { // (A)
+    console.log('Second');
+}, 0);
+console.log('First'); // (B)
+```
+The function starting in line A is added to the task queue immediately, but only executed after the current piece of code is done (in particular line B!). That means that this code’s output will always be:
+
+A 라인에서 taks queue에 즉시 추가되기 시작하고, 하지만 B 라인에서의 현재 코드의 부분이 완료된 후에야 실행된다. 이 코드의 결과는 항상 다음과 같다.  
+
+```
+    First
+    Second
+```
