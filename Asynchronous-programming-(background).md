@@ -21,5 +21,4 @@ When a function f calls a function g, g needs to know where to return to (inside
    }
    f(3); // (D)
    return; // (E)
-
-```
+``
