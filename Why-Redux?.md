@@ -27,8 +27,9 @@
 
 
 
-참고 링크
-[NGRX](https://github.com/ngrx)
+> 참고 링크
 
-[NGXS](https://ngxs.gitbook.io/ngxs)
+- [NGRX](https://github.com/ngrx)
+
+- [NGXS](https://ngxs.gitbook.io/ngxs)
 
