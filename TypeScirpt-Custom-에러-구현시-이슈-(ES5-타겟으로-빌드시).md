@@ -1,3 +1,4 @@
+```ts
 
 /**
  * The new.target meta-property is new syntax introduced in ES2015.
@@ -8,8 +9,6 @@
  * One such use case is inheriting from Error in NodeJS v4 and higher.
  *
  */
-
-```ts
 export class CustomError extends Error {
     constructor(message?: string) {
         super(message);
