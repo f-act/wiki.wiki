@@ -4,6 +4,7 @@
 # Rxjs 
 
 ## 1.1 Rxjs란 
+   
    RxJS는 Observable를 사용하여 비동기 및 이벤트 기반 프로그램을 작성하기 위한 라이브러리이다.
 
    Rxjs는 옵저버 패턴을 적용한 Observable이라는 객체를 중식으로 동작하고 
