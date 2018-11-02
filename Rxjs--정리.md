@@ -36,3 +36,7 @@
 * Subscription
 * Subject
 * Scheduler
+
+## 1.2 Rxjs 와 함수형 프로그래밍
+
+- Rxjs가 함수형으로부터 얻은 지혜( lazy evaluation, immutable)
