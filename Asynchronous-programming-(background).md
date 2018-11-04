@@ -275,4 +275,32 @@ This style of handling asynchronously computed results is OK if you receive resu
 
 만약 여러번이 결과를 받는다면 , 비동기적으로 연산되는 결과를 다루는 스타일이 좋다. 그러나, 만약, 오로지 장황하게 문제를 만들기 보다는 한개의 결과만 있다. 이러한 경우에는, callback이 더 일반적이다.(계속 결과를 받는 경우는 이벤트 리스너를 등록하는게 낫고, 한번 결과를 얻는 다면 callback 낫다는 이야기)
 
+#### 24.3.2 Asynchronous results via callbacks(콜백을 통한 비동기적인 결과들)
+
+If you handle asynchronous results via callbacks, you pass callback functions as trailing parameters to asynchronous function or method calls.
+
+비동기적인 결과를 콜백을 통해서 핸들링 한다면, 당신은 비동기적인 함수 또는 메소드 호출에 대한 잡고있는 파라미터처럼 콜백 함수를 통과 시킨다.
+
+The following is an example in Node.js. We read the contents of a text file via an asynchronous call to `fs.readFile()`:
+
+다음 코드는 Node.js 에서의 예제이다. 우리는 `fs.readFile()`를 비동기적인 호출을 통하여 text 파일을 내용을 읽는다:
+
+```js
+    // Node.js
+    fs.readFile('myfile.txt', { encoding: 'utf8' },
+        function (error, text) { // (A)
+            if (error) {
+                // ...
+            }
+            console.log(text);
+        });
+```
+
+If `readFile()` is successful, the callback in line A receives a result via the parameter text. If it isn’t, the callback gets an error (often an instance of Error or a sub-constructor) via its first parameter.
+
+만약에 `readFile()`이 성공적이라면, A 라인의 콜백이 파라미터 text를 통해서 결과를 받환된다. 만약 아니라면, 첫번째 이 에러 콜백 함수의 첫번째 파라미터를 통해서 콜백은 에러를 얻는다.(가끔 에러객체나 그 에러객체의 상속 생성자)  
+
+#### 24.3.3 Continuation-passing style(지속적인-통과 스타일)
+
+The programming style of using callbacks (especially in the functional manner shown previously) is also called continuation-passing style (CPS), because the next step (the continuation) is explicitly passed as a parameter. This gives an invoked function more control over what happens next and when.
 
