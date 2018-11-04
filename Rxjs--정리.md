@@ -1,6 +1,9 @@
 출처
 [Rxj란?](http://sculove.github.io/blog/2017/10/07/rxjsbook4/)
 
+참고링크 (추가)
+* 반응형 프로그래밍과 RxJS 이해하기 - https://hyunseob.github.io/2016/10/09/understanding-reactive-programming-and-rxjs/
+
 # Why Rxjs? 
 
 * 항상 어플리케이션의 상태 변화는 외부 입력에 의해서 변한다. 
