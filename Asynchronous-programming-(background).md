@@ -63,7 +63,7 @@ Error
 
 Next, each of the functions terminates and each time the top entry is removed from the stack. After function f is done, we are back in global scope and the call stack is empty. In line E we return and the stack is empty, which means that the program terminates.
 
-다음에, 각가의 함수들의 종료되고 매때마다 최상의 Entry부터 stack 으로부터 제거된다. f 함수가 완료된 후에, 우리는 글로벌 영역으로 되돌아오고, call stack이 비워진다. E 라인에서 우리는 리턴되고 스택은 비워진다. 이것은 프로그램의 종료를 의미한다.
+다음에, 각각의 함수들의 종료되고 매때마다 최상의 Entry부터 stack 으로부터 제거된다. f 함수가 완료된 후에, 우리는 글로벌 영역으로 되돌아오고, call stack이 비워진다. E 라인에서 우리는 리턴되고 스택은 비워진다. 이것은 프로그램의 종료를 의미한다.
 
 
 
