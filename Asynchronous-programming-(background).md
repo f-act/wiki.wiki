@@ -242,4 +242,26 @@ Note that the last line doesn’t actually perform the request, it adds it to th
 
 
 ##### 24.3.1.1 Implicit requests  
- 
+
+The browser API IndexedDB has a slightly peculiar style of event handling:
+browser IndexedDB API는 이벤트 핸들링에 대한 약간의 특이한 스타일을 가진다:
+
+```js
+
+    var openRequest = indexedDB.open('test', 1);
+
+    openRequest.onsuccess = function (event) {
+        console.log('Success!');
+        var db = event.target.result;
+    };
+
+    openRequest.onerror = function (error) {
+        console.log(error);
+    };
+
+```
+
+You first create a request object, to which you add event listeners that are notified of results. However, you don’t need to explicitly queue the request, that is done by `open()`. It is executed after the current task is finished. That is why you can (and in fact must) register event handlers after calling `open()`.
+
+
+  
