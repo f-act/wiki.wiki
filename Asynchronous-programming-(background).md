@@ -319,7 +319,10 @@ readFileFunctional('myfile.txt', { encoding: 'utf8' },
 
 The programming style of using callbacks (especially in the functional manner shown previously) is also called continuation-passing style (CPS), because the next step (the continuation) is explicitly passed as a parameter. This gives an invoked function more control over what happens next and when.
 
+callbacks 사용하는 프로그래밍 스타일(특히 이전에 함수형적인 방식에서 보건처럼) 을 CPS 스타일이라고 부른다, 왜냐하면 다음 단계(지속)를 명시적으로 파라미터로 통과시킨다. 이것은 어떤 것을 다음에나 언제 일어나게 할지 더 많은 통제를 invoked function에게 준다.
+
 The following code illustrates CPS:
+다음 코드는 CPS 를 표현하고 이싿.
 
 ```js
     console.log('A');
@@ -343,6 +346,9 @@ The following code illustrates CPS:
 
 For each step, the control flow of the program continues inside the callback. This leads to nested functions, which are sometimes referred to as callback hell. However, you can often avoid nesting, because JavaScript’s function declarations are hoisted (their definitions are evaluated at the beginning of their scope). That means that you can call ahead and invoke functions defined later in the program. The following code uses hoisting to flatten the previous example.
 
+각각의 단계에서, 프로그램의 제어 흐름은 콜백안에서 지속된다. 이것은 중첩되는 함수를 이루는데, 이를 가끔 콜백 헬이라고 지칭한다.
+그러나 종종 중첩되는 것을 피할수는 있는데, 왜냐하면 자바스크립의 함수 선언은 호이스팅되기 때문이다.( 함수 정의가 전역 스코프에 시작에서 평가된다). 프로그램에서 후에 정의된 함수들을 앞에서 호출하고 불러 올수있다.
+
 ```js
     console.log('A');
     identity('B', step2);
@@ -358,15 +364,20 @@ For each step, the control flow of the program continues inside the callback. Th
     console.log('E');
 ```
 
-24.3.4 Composing code in CPS
+24.3.4 Composing code in CPS(CPS내부의 코드 조합)
 
 In normal JavaScript style, you compose pieces of code via:
+보통의 자바스크립트 스타일에서, 우리는 아래를 것들을 통해서 코드의 조각을 조합한다:
 
-1.Putting them one after another. This is blindingly obvious, but it’s good to remind ourselves that concatenating code in normal style is sequential composition.
-2. Array methods such as `map()`, `filter() and forEach()`
-3. Loops such as for and `while`
+1.Putting them one after another. This is blindingly obvious, but it’s good to remind ourselves that concatenating code in normal style is sequential composition.(또 다른 후에 코드를 놓는것 ,이것은 명백하게 좋지는 않지만, 일반적인 스타일에서 연관된 코드를 연속적인 조합으로 하는것은 기억하기에는 좋다. 
+2. Array methods such as `map()`, `filter() and forEach()` ( 배열의 `map()`, `filter() and forEach()` 메소드)
+3. Loops such as `for` and `while`( `for` 과 `while` 같은 Loop들)
 
-The library Async.js provides combinators to let you do similar things in CPS, with Node.js-style callbacks. It is used in the following example to load the contents of three files, whose names are stored in an Array.
+The library [Async.js](https://github.com/caolan/async) provides combinators to let you do similar things in CPS, with Node.js-style callbacks. It is used in the following example to load the contents of three files, whose names are stored in an Array. 
+
+Async.js 라이브러리는 Node.js의 style의 콜백 같은 것을 CPS 방식으로 하는 것처럼 하도록 하는 combinators를 제공 해준다.
+
+다음 예제에서 이름들이 배열로 저장된 3개의 파일의 내용을 로딩하기 위해서 사용되었다. 
 
 ```js
 
@@ -385,4 +396,20 @@ async.map(fileNames,
         }
         console.log('TEXTS:\n' + textArray.join('\n----\n'));
     });
+
 ```
+
+#### 24.3.5 Pros and cons of callbacks( 콜백에 대한 찬성과 반대)
+
+Using callbacks results in a radically different programming style, CPS. The main advantage of CPS is that its basic mechanisms are easy to understand. But there are also disadvantages:
+
+* Error handling becomes more complicated: There are now two ways in which errors are reported – via callbacks and via exceptions. You have to be careful to combine both properly.
+* Less elegant signatures: In synchronous functions, there is a clear separation of concerns between input (parameters) and output (function result). In asynchronous functions that use callbacks, these concerns are mixed: the function result doesn’t matter and some parameters are used for input, others for output.
+* Composition is more complicated: Because the concern “output” shows up in the parameters, it is more complicated to compose code via combinators.
+
+
+Callbacks in Node.js style have three disadvantages (compared to those in a functional style):
+
+* The if statement for error handling adds verbosity.
+* Reusing error handlers is harder.
+* Providing a default error handler is also harder. A default error handler is useful if you make a function call and don’t want to write your own handler. It could also be used by a function if a caller doesn’t specify a handler.
