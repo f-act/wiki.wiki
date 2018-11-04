@@ -32,6 +32,8 @@ Welcome to the wiki wiki!
   > https://github.com/staltz/xstream/blob/master/EXTRA_DOCS.md#-fromdiagramdiagram-options
 
 # 둘째주
-## 6. 배포
+## 6. UNIT TEST
+  * jest
+## 7. 배포
   * [ ] npm
   * [ ] github + webhook + jenkins
