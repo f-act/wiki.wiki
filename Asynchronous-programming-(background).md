@@ -298,9 +298,64 @@ The following is an example in Node.js. We read the contents of a text file via 
 
 If `readFile()` is successful, the callback in line A receives a result via the parameter text. If it isn’t, the callback gets an error (often an instance of Error or a sub-constructor) via its first parameter.
 
-만약에 `readFile()`이 성공적이라면, A 라인의 콜백이 파라미터 text를 통해서 결과를 받환된다. 만약 아니라면, 첫번째 이 에러 콜백 함수의 첫번째 파라미터를 통해서 콜백은 에러를 얻는다.(가끔 에러객체나 그 에러객체의 상속 생성자)  
+만약에 `readFile()`이 성공적이라면, A 라인의 콜백이 파라미터 text를 통해서 결과를 받환된다. 만약 아니라면, 첫번째 이 에러 콜백 함수의 첫번째 파라미터를 통해서 콜백은 에러를 얻는다.(가끔 에러객체나 그 에러객체의 상속 생성자)
+
+The same code in classic functional programming style would look like this:
+
+고전적인 함수형 프로그래밍 스타일의 코드는 이것과 같다:
+
+```js
+// Functional
+readFileFunctional('myfile.txt', { encoding: 'utf8' },
+    function (text) { // success
+        console.log(text);
+    },
+    function (error) { // failure
+        // ...
+    });
+```
 
 #### 24.3.3 Continuation-passing style(지속적인-통과 스타일)
 
 The programming style of using callbacks (especially in the functional manner shown previously) is also called continuation-passing style (CPS), because the next step (the continuation) is explicitly passed as a parameter. This gives an invoked function more control over what happens next and when.
+
+The following code illustrates CPS:
+
+```js
+    console.log('A');
+    identity('B', function step2(result2) {
+        console.log(result2);
+        identity('C', function step3(result3) {
+           console.log(result3);
+        });
+        console.log('D');
+    });
+    console.log('E');
+
+    // Output: A E B D C
+
+    function identity(input, callback) {
+        setTimeout(function () {
+            callback(input);
+        }, 0);
+    }
+```
+
+For each step, the control flow of the program continues inside the callback. This leads to nested functions, which are sometimes referred to as callback hell. However, you can often avoid nesting, because JavaScript’s function declarations are hoisted (their definitions are evaluated at the beginning of their scope). That means that you can call ahead and invoke functions defined later in the program. The following code uses hoisting to flatten the previous example.
+
+```js
+    console.log('A');
+    identity('B', step2);
+    function step2(result2) {
+        // The program continues here
+        console.log(result2);
+        identity('C', step3);
+        console.log('D');
+    }
+    function step3(result3) {
+       console.log(result3);
+    }
+    console.log('E');
+```
+
 
