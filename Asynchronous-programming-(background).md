@@ -273,6 +273,6 @@ If you are used to multi-threaded programming languages, this style of handling 
 
 This style of handling asynchronously computed results is OK if you receive results multiple times. If, however, there is only a single result then the verbosity becomes a problem. For that use case, callbacks have become popular.
 
-만약 여러번이 결과를 받는다면 , 비동기적으로 연산되는 결과를 다루는 스타일이 좋다. 그러나, 만약, 오로지 장황하게 문제를 만들기 보다는 한개의 결과만 있다. 이러한 경우에는, callback이 더 일반적이다.
+만약 여러번이 결과를 받는다면 , 비동기적으로 연산되는 결과를 다루는 스타일이 좋다. 그러나, 만약, 오로지 장황하게 문제를 만들기 보다는 한개의 결과만 있다. 이러한 경우에는, callback이 더 일반적이다.(계속 결과를 받는 경우는 이벤트 리스너를 등록하는게 낫고, 한번 결과를 얻는 다면 callback 낫다는 이야기)
 
 
