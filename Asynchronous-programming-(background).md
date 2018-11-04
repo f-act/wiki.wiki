@@ -263,5 +263,16 @@ browser IndexedDB API는 이벤트 핸들링에 대한 약간의 특이한 스�
 
 You first create a request object, to which you add event listeners that are notified of results. However, you don’t need to explicitly queue the request, that is done by `open()`. It is executed after the current task is finished. That is why you can (and in fact must) register event handlers after calling `open()`.
 
+처음으로 이벤트 리스너들 결과에 대한 통지를 받기 위해서 요청 객체를 생성한다. 그러나,  명시적으로 request 큐 할 필요가 없다, `open()` 의해서 완료되기 때문이다. 현재 Task 가 끝나게 된후에 이것은 동작한다. 이런 이유로 `open()` 호출 후에 이벤트 핸들러들을 사 사실상 등록해야한다.
 
-  
+If you are used to multi-threaded programming languages, this style of handling requests probably looks strange, as if it may be prone to race conditions. But, due to run to completion, things are always safe.
+
+만약 당신이 멀티 쓰래딩 프로그래밍 언어를 사용한다면, 만약 레이스 컨디션이 일어날지도 모른다면,아마도 이러한 요청들에 대한 핸들링에 대한 스타일은 이상하게 보일지도 모른다. run to completion 덕택에 , 이러한 동작 항상 안전하다.
+
+##### 24.3.1.2 Events don’t work well for single results(이벤트들은 하나의 결과들을 위해서 잘 동작하지 않는다)
+
+This style of handling asynchronously computed results is OK if you receive results multiple times. If, however, there is only a single result then the verbosity becomes a problem. For that use case, callbacks have become popular.
+
+만약 여러번이 결과를 받는다면 , 비동기적으로 연산되는 결과를 다루는 스타일이 좋다. 그러나, 만약, 오로지 장황하게 문제를 만들기 보다는 한개의 결과만 있다. 이러한 경우에는, callback이 더 일반적이다.
+
+
