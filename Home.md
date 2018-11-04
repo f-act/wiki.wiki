@@ -3,7 +3,7 @@ Welcome to the wiki wiki!
 # 첫주
 기반 레퍼런스: https://gist.github.com/ENvironmentSet/8d9a2bb7fd14ea388716778b74994ed2
 
-## 1. JS 비동기 처리
+## 1. [JS 비동기 처리](https://github.com/f-act/wiki/wiki/1.-Asynchronous-programming-(background))
   * [ ] 네트워크
   * [ ] 웹소켓
   * [ ] 웹 워커 처리용
