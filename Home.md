@@ -22,7 +22,8 @@ Welcome to the wiki wiki!
   * https://github.com/f-act
   * (fact is better than lodash, this fact).. 부끄...
   * react는 가상돔이니까, 리얼돔을 써볼까?
-## 5. 다음주까지 해올 것
+## 5. 아직 미정
+#### 다음주까지 해올 것
   * [ ] 병기,재호: [es6 ~ es9까지 특징적인 것 찾아오기](https://github.com/f-act/wiki/wiki/5.-ES6-~-9)
   > Exploring ES2016 and ES2017 - http://exploringjs.com/es2016-es2017.html
   > Exploring ES2018 and ES2019 - http://exploringjs.com/es2018-es2019/index.html
@@ -38,3 +39,10 @@ Welcome to the wiki wiki!
 ## 7. 배포
   * [ ] npm
   * [ ] github + webhook + jenkins
+
+## 공유자료
+  * [How JavaScript works](https://github.com/f-act/wiki/wiki/o-How-JavaScript-works-(%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EB%8A%94-%EB%8F%99%EC%9E%91%ED%95%98%EB%8A%94%EA%B0%80-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EC%A0%95%EB%A6%AC))
+  * [NgRx](https://github.com/f-act/wiki/wiki/o-NgRx)
+  * [rgrx introdution](https://gist.github.com/btroncone/a6e4347326749f938510)
+  * [Rxjs 정리](https://github.com/f-act/wiki/wiki/o-Rxjs--%EC%A0%95%EB%A6%AC)
+  * [why redux?](https://github.com/f-act/wiki/wiki/o-Why-Redux%3F)
