@@ -358,4 +358,31 @@ For each step, the control flow of the program continues inside the callback. Th
     console.log('E');
 ```
 
+24.3.4 Composing code in CPS
 
+In normal JavaScript style, you compose pieces of code via:
+
+1.Putting them one after another. This is blindingly obvious, but it’s good to remind ourselves that concatenating code in normal style is sequential composition.
+2. Array methods such as `map()`, `filter() and forEach()`
+3. Loops such as for and `while`
+
+The library Async.js provides combinators to let you do similar things in CPS, with Node.js-style callbacks. It is used in the following example to load the contents of three files, whose names are stored in an Array.
+
+```js
+
+var async = require('async');
+
+var fileNames = [ 'foo.txt', 'bar.txt', 'baz.txt' ];
+async.map(fileNames,
+    function (fileName, callback) {
+        fs.readFile(fileName, { encoding: 'utf8' }, callback);
+    },
+    // Process the result
+    function (error, textArray) {
+        if (error) {
+            console.log(error);
+            return;
+        }
+        console.log('TEXTS:\n' + textArray.join('\n----\n'));
+    });
+```
