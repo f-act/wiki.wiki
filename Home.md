@@ -30,3 +30,8 @@ Welcome to the wiki wiki!
   > https://gist.github.com/ENvironmentSet/8d9a2bb7fd14ea388716778b74994ed2
   * [ ] 재원: 다이어그램 테스트 마스터
   > https://github.com/staltz/xstream/blob/master/EXTRA_DOCS.md#-fromdiagramdiagram-options
+
+# 둘째주
+## 6. 배포
+  * [ ] npm
+  * [ ] github + webhook + jenkins
