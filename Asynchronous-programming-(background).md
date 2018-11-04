@@ -217,21 +217,26 @@ In this pattern for asynchronously receiving results, you create an object for e
 
 ```js
 
-var req = new XMLHttpRequest();
-req.open('GET', url);
+    var req = new XMLHttpRequest();
+    req.open('GET', url);
 
-req.onload = function () {
-    if (req.status == 200) {
-        processData(req.response);
-    } else {
-        console.log('ERROR', req.statusText);
-    }
-};
+    req.onload = function () {
+        if (req.status == 200) {
+                processData(req.response);
+        } else {
+            console.log('ERROR', req.statusText);
+        }
+    };
 
-req.onerror = function () {
-    console.log('Network Error');
-};
+    req.onerror = function () {
+        console.log('Network Error');
+    };
 
-req.send(); // Add request to task queue
+    req.send(); // Add request to task queue
+
 ```
+
+Note that the last line doesn’t actually perform the request, it adds it to the task queue. Therefore, you could also call that method right after open(), before setting up onload and onerror. Things would work the same, due to JavaScript’s run-to-completion semantics.
+
+마지막 라인에서 실제로는 요청이 동작하지는 않는다, 이것은 task queue에 추가된다. 그러므로, 우리는 onload 와 onerror를 세팅하기 전에, `open()` 후에 메서드를 바로 호출 할 수 있다. 이것은 자바스크립트 run-to-completion semantics 덕택에 가능하다. 
  
