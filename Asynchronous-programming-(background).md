@@ -203,3 +203,5 @@ Second, you don’t (synchronously) wait for the results of a long-running compu
 The next section explains techniques for waiting asynchronously for results.
 
 다음 섹션에서 비동기적으로 결과를 기다리는 방법에 대한 기술을 설명한다.
+
+## 24.3 Receiving results asynchronously
