@@ -403,13 +403,24 @@ async.map(fileNames,
 
 Using callbacks results in a radically different programming style, CPS. The main advantage of CPS is that its basic mechanisms are easy to understand. But there are also disadvantages:
 
-* Error handling becomes more complicated: There are now two ways in which errors are reported – via callbacks and via exceptions. You have to be careful to combine both properly.
-* Less elegant signatures: In synchronous functions, there is a clear separation of concerns between input (parameters) and output (function result). In asynchronous functions that use callbacks, these concerns are mixed: the function result doesn’t matter and some parameters are used for input, others for output.
-* Composition is more complicated: Because the concern “output” shows up in the parameters, it is more complicated to compose code via combinators.
+콜백을 사용하는것은 CPS 라는 완전히 다른 프로그래밍 스타일을 일어나게 한다. CPS의 대한 주요 장점은 기본적인 메커니즘을 이해하는것은 쉽다. 하지만 이것은 또한 단점도 있다.
 
+* Error handling becomes more complicated: There are now two ways in which errors are reported – via callbacks and via exceptions. You have to be careful to combine both properly.
+* 에러 핸들링 이 매우 복잡해진다: 에러와 리포팅 되는것에대한 2가지 방법이 있다- 콜백을 통한것과 예외를 통한 방식으로
+
+* Less elegant signatures: In synchronous functions, there is a clear separation of concerns between input (parameters) and output (function result). In asynchronous functions that use callbacks, these concerns are 
+mixed: the function result doesn’t matter and some parameters are used for input, others for output.
+* 다소 좋지 못한 시그니처들: 동기적인 함수에서는 입력(파라미터)과 반환(함수의 결과)사이의 명확한 관심사의 분리가 있다. 콜백을 사용한 비동기 함수에서는, 그러한 관심사가 합쳐진다. 함수의 결과는 중요하지 않고 몇몇 파라미터의 입력과 또다른 결과만 사용된다.
+
+* Composition is more complicated: Because the concern “output” shows up in the parameters, it is more complicated to compose code via combinators.
+* Composition 은 더 복잡하게 된다: “결과”에 대한 관심사가 파라미터에 있기 때문에, 이것은 combinators 통해서 더 조합되기 때문에 복잡해진다.
 
 Callbacks in Node.js style have three disadvantages (compared to those in a functional style):
+Node.js 스타일의 콜백은 3가지 단점을 가진다(함수형 스타엘 비교하여)
 
 * The if statement for error handling adds verbosity.
+* if 선언문이 장황하게 에러 처리를 위해서 추가된다. 
 * Reusing error handlers is harder.
+* 재귀되는 에러 핸들링이 매우 어렵다.
 * Providing a default error handler is also harder. A default error handler is useful if you make a function call and don’t want to write your own handler. It could also be used by a function if a caller doesn’t specify a handler.
+* 제공되는 기본 에러 핸들링도 또한 어렵다. 기본 에러 핸들링은 당신이 함수를 핸들러를 호출하게 하거나 , 핸들러를 작성하기 원치 않다면 유용하다. 하지만 또한 만약 측정 핸들러를 지정하기 않아도 함수로 사용될수 있다.
