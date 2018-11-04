@@ -204,4 +204,34 @@ The next section explains techniques for waiting asynchronously for results.
 
 다음 섹션에서 비동기적으로 결과를 기다리는 방법에 대한 기술을 설명한다.
 
-## 24.3 Receiving results asynchronously
+### 24.3 Receiving results asynchronously(비동기적으로 결과 받는법)
+
+Two common patterns for receiving results asynchronously are: events and callbacks.
+비동기적으로 결과를 받기위한 2가지 패턴은: 이벤트와 콜백이다.
+
+#### 24.3.1 Asynchronous results via events(이벤트를 통한 비동기적인 결과)
+
+In this pattern for asynchronously receiving results, you create an object for each request and register event handlers with it: one for a successful computation, another one for handling errors. The following code shows how that works with the XMLHttpRequest API:
+
+비동기적인 결과를 받깅 위한 이 패턴에서는, 각각의 요청과 요청에 대한 이벤트 핸들러 매서드를 등록할수 있는 객체를 생성한다: 성공적인 연산과 , 에러를 핸들링할 연산들(성공, 실패 콜백 함수를 지칭함).다음 코드는 XMLHttpRequest API가 어떻게 동작하는지를 보여준다:
+
+```js
+
+var req = new XMLHttpRequest();
+req.open('GET', url);
+
+req.onload = function () {
+    if (req.status == 200) {
+        processData(req.response);
+    } else {
+        console.log('ERROR', req.statusText);
+    }
+};
+
+req.onerror = function () {
+    console.log('Network Error');
+};
+
+req.send(); // Add request to task queue
+```
+ 
