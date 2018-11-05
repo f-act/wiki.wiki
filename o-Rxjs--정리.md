@@ -43,3 +43,10 @@
 ## 1.2 Rxjs 와 함수형 프로그래밍
 
 - Rxjs가 함수형으로부터 얻은 지혜( lazy evaluation, immutable)
+
+
+
+
+## 1.3 Operators
+
+- [Scan 과 Reduce의 차이](https://stackblitz.com/edit/difference-between-reduce-scan?file=index.ts)
