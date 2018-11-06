@@ -46,3 +46,4 @@ Welcome to the wiki wiki!
   * [rgrx introdution](https://gist.github.com/btroncone/a6e4347326749f938510)
   * [Rxjs 정리](https://github.com/f-act/wiki/wiki/o-Rxjs--%EC%A0%95%EB%A6%AC)
   * [why redux?](https://github.com/f-act/wiki/wiki/o-Why-Redux%3F)
+  * [오픈소스 네이밍 특징들](https://brunch.co.kr/@goodvc78/12)
