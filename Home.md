@@ -22,7 +22,7 @@ Welcome to the wiki wiki!
   * https://github.com/f-act
   * (fact is better than lodash, this fact).. 부끄...
   * react는 가상돔이니까, 리얼돔을 써볼까?
-## 5. 아직 미정
+
 #### 다음주까지 해올 것
   * [ ] 병기,재호: [es6 ~ es9까지 특징적인 것 찾아오기](https://github.com/f-act/wiki/wiki/5.-ES6-~-9)
   > Exploring ES2016 and ES2017 - http://exploringjs.com/es2016-es2017.html
@@ -33,12 +33,15 @@ Welcome to the wiki wiki!
   > https://github.com/staltz/xstream/blob/master/EXTRA_DOCS.md#-fromdiagramdiagram-options
 
 # 둘째주
-## 6. [UNIT TEST](https://github.com/f-act/wiki/wiki/6.-UNIT-TEST-%EB%82%B4%EC%9A%A9-%EC%9A%94%EC%95%BD)
+## 5. [UNIT TEST](https://github.com/f-act/wiki/wiki/6.-UNIT-TEST-%EB%82%B4%EC%9A%A9-%EC%9A%94%EC%95%BD)
   * jest
 
-## 7. 배포
+## 6. 배포
   * [ ] npm
   * [ ] github + webhook + jenkins
+
+## 7. CSS
+  * flex
 
 ## 공유자료
   * [How JavaScript works](https://github.com/f-act/wiki/wiki/o-How-JavaScript-works-(%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EB%8A%94-%EB%8F%99%EC%9E%91%ED%95%98%EB%8A%94%EA%B0%80-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EC%A0%95%EB%A6%AC))
