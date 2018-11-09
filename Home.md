@@ -33,7 +33,7 @@ Welcome to the wiki wiki!
   > https://github.com/staltz/xstream/blob/master/EXTRA_DOCS.md#-fromdiagramdiagram-options
 
 # 둘째주
-## 5. [UNIT TEST](https://github.com/f-act/wiki/wiki/6.-UNIT-TEST-%EB%82%B4%EC%9A%A9-%EC%9A%94%EC%95%BD)
+## 5. [UNIT TEST](https://github.com/f-act/wiki/wiki/FrontEnd%3AUNIT-TEST-%EB%82%B4%EC%9A%A9-%EC%9A%94%EC%95%BD)
   * jest
 
 ## 6. 배포
